@@ -1,0 +1,260 @@
+# i3 config - Anastasija Tortevska
+
+# >> Initialization
+
+set $mod   Mod4 
+set $super bindsym Mod4
+set $alt   bindsym Mod1
+set $ctrl  bindsym Control
+
+font pango:monospace 10
+
+floating_modifier Mod1
+
+
+# >> >> Keyboard
+
+exec_always --no-startup-id setxkbmap -layout us,mk -variant altgr-intl, -option grp:shifts_toggle -option ctrl:nocaps
+exec_always --no-startup-id xcape -e 'Control_L=Escape'
+
+
+# >> Leaving
+
+$alt+q              kill
+$super+Shift+r      restart
+$super+b            exec --no-startup-id i3lock -i ~/Code/dotfiles/bg.png
+
+$super+Shift+e      exec --no-startup-id "i3-nagbar -t warning \
+    -m 'Do you really want to exit i3? This will end your X \
+    session.' -b 'Yes, exit i3' 'i3-msg exit'"
+
+
+# >> >> Session leaving
+set $mode_system (l)lock,(e)logout,(s)suspend,(h)hibernate,(r)reboot,(Shift+s)shutdown
+mode "$mode_system" {
+        bindsym l exec --no-startup-id i3lock -i ~/Code/dotfiles/bg.png, mode "default"
+        bindsym e exec --no-startup-id i3-msg exit, mode "default"
+        bindsym s exec --no-startup-id systemctl suspend, mode "default"
+        bindsym h exec --no-startup-id systemctl hibernate, mode "default"
+        bindsym r exec --no-startup-id systemctl reboot, mode "default"
+        bindsym Shift+s exec --no-startup-id systemctl poweroff -i, mode "default"
+
+        # back to normal: Enter or Escape
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+}
+$alt+Home mode "$mode_system"
+$alt+Shift+q mode "$mode_system"
+
+
+# >> Program launching
+
+# >> >> Autostart
+exec --no-startup-id exec xfce4-power-manager
+exec --no-startup-id unclutter
+exec --no-startup-id redshift -m randr -t 6000:3950 -l 40.800255:-73.968208
+exec_always --no-startup-id feh --bg-scale ~/Code/dotfiles/bgs/wizard.jpg
+exec --no-startup-id xrdb ~/.Xresources
+#exec --no-startup-id xautolock -locker "i3lock -i ~/Dotfiles/bg.png"
+
+exec_always --no-startup-id ~/.config/polybar/launch.sh
+exec_always --no-startup-id pkill picom; picom --no-use-damage
+
+# >> >> Application shortcuts
+$super+Return       exec --no-startup-id wezterm
+$alt+1              exec --no-startup-id wezterm -e ranger
+$alt+2              exec --no-startup-id google-chrome-stable
+$alt+3              exec --no-startup-id zathura
+$alt+4              exec --no-startup-id code
+$ctrl+backslash     exec --no-startup-id flameshot gui -c
+
+$super+Shift+Return exec --no-startup-id wezterm -name floating 
+for_window [class="wezterm" instance="floating"] floating enable
+for_window [class="Yad" title="yad-calendar"] floating enable
+
+$alt+d              exec --no-startup-id rofi -show drun -show-icons
+$alt+f              exec --no-startup-id rofi -show filebrowser -directory "/home/tasija/"
+
+
+# >> Focus
+
+$alt+h focus left
+$alt+j focus down
+$alt+k focus up
+$alt+l focus right
+
+$super+space focus mode_toggle 
+$super+a focus parent 
+$super+d focus child 
+
+focus_follows_mouse false
+
+# >> Moving
+
+$super+Shift+h move left
+$super+Shift+j move down
+$super+Shift+k move up
+$super+Shift+l move right
+
+$super+h split h 
+$super+v split v 
+
+$super+f fullscreen toggle 
+
+$super+e layout toggle splith splitv tabbed
+
+$super+Shift+space floating toggle 
+
+# >> Resizing
+
+$super+y resize shrink width 10 px or 10 ppt
+$super+u resize shrink height 10 px or 10 ppt
+$super+i resize grow height 10 px or 10 ppt
+$super+o resize grow width 10 px or 10 ppt
+
+# >> Gaps and Borders
+
+for_window [class="^.*"] border pixel 0
+
+gaps inner 8
+gaps outer 4
+gaps top 44
+
+# >> Workspace management
+
+$super+Escape workspace 0
+$super+1 workspace 1
+$super+2 workspace 2
+$super+3 workspace 3
+$super+4 workspace 4
+$super+5 workspace 5
+$super+6 workspace 6
+$super+7 workspace 7
+$super+8 workspace 8
+$super+9 workspace 9
+$super+0 workspace 10
+$super+minus workspace 11
+$super+equal workspace 12
+
+$super+Shift+1 move container to workspace 1
+$super+Shift+2 move container to workspace 2
+$super+Shift+3 move container to workspace 3
+$super+Shift+4 move container to workspace 4
+$super+Shift+5 move container to workspace 5
+$super+Shift+6 move container to workspace 6
+$super+Shift+7 move container to workspace 7
+$super+Shift+8 move container to workspace 8
+$super+Shift+9 move container to workspace 9
+$super+Shift+0 move container to workspace 10
+$super+Shift+minus move container to workspace 11
+$super+Shift+equal move container to workspace 12
+
+$super+Shift+period move container to output next
+
+$super+x workspace prev
+$super+c workspace next
+
+$super+Shift+x move container to workspace prev
+$super+Shift+c move container to workspace next
+
+
+# >> Colors
+
+# set primary gruvbox colorscheme colors
+set $bg       #282828
+set $red      #cc241d
+set $green    #98971a
+set $yellow   #d79921
+set $blue     #458588
+set $purple   #b16286
+set $aqua     #689d68
+set $gray     #a89984
+set $darkgray #1d2021
+
+# class                 border    backgr.   text      indicator child_border
+client.focused          $darkgray $darkgray $yellow   $purple   $darkgray
+client.focused_inactive $darkgray $darkgray $yellow   $purple   $darkgray
+client.unfocused        $darkgray $darkgray $white    $purple   $darkgray
+client.urgent           $red      $red      $red      $red      $red
+
+# >> Sticky video in corner
+
+bindsym mod1+y fullscreen disable; floating enable; resize set 422 240; sticky enable; move position 940 524
+
+# Start XDG autostart .desktop files using dex. See also
+# https://wiki.archlinux.org/index.php/XDG_Autostart
+exec --no-startup-id dex --autostart --environment i3
+
+# xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
+# screen before suspend. Use loginctl lock-session to lock your screen.
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+
+# Use pactl to adjust volume in PulseAudio.
+set $refresh_i3status killall -SIGUSR1 i3status
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle 
+
+# >> Media player control
+
+set $media (x) launch | (d) next | (s/alt-s) toggle | (a) prev
+mode "$media" {
+    bindsym x exec --no-startup-id spotify              && pkill --signal SIGRTMIN+13 i3blocks, mode "default"
+    bindsym a exec --no-startup-id playerctl previous   && pkill --signal SIGRTMIN+13 i3blocks, mode "default"
+    bindsym s exec --no-startup-id playerctl play-pause && pkill --signal SIGRTMIN+13 i3blocks, mode "default"
+    bindsym d exec --no-startup-id playerctl next       && pkill --signal SIGRTMIN+13 i3blocks, mode "default"
+    $alt+s    exec --no-startup-id playerctl play-pause && pkill --signal SIGRTMIN+13 i3blocks, mode "default"
+    
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+$alt+s mode "$media"
+
+
+# >> Mouse control
+
+set $mouse (hjkl) slow | Shift+(hjkl) fast | Alt+Shift+(hjkl) faster | (sdf) lmr click 
+mode "$mouse" {
+
+    # set your three speeds here
+
+    set $slow 10
+    set $quick 50
+    set $fast 1
+
+    # Mouse movement (slow/fine-tuned) -- vim keybindings
+
+    bindsym h exec xdotool mousemove_relative -- -$slow 0
+    bindsym j exec xdotool mousemove_relative 0 $slow
+    bindsym k exec xdotool mousemove_relative -- 0 -$slow
+    bindsym l exec xdotool mousemove_relative $slow 0
+
+    # Mouse movement (quicker) -- vim keybindings
+
+    bindsym Shift+h exec xdotool mousemove_relative -- -$quick 0
+    bindsym Shift+j exec xdotool mousemove_relative 0 $quick
+    bindsym Shift+k exec xdotool mousemove_relative -- 0 -$quick
+    bindsym Shift+l exec xdotool mousemove_relative $quick 0
+
+    # Mouse movement (fast) -- vim keybindings
+
+    $alt+Shift+h exec xdotool mousemove_relative -- -$fast 0
+    $alt+Shift+j exec xdotool mousemove_relative 0 $fast
+    $alt+Shift+k exec xdotool mousemove_relative -- 0 -$fast
+    $alt+Shift+l exec xdotool mousemove_relative $fast 0
+
+    # Left Click
+    bindsym s exec xdotool click 1
+
+    # Middle Click
+    bindsym d exec xdotool click 2
+
+    # Right Click
+    bindsym f exec xdotool click 3
+
+    # return to normal keybindings -- IMPORTANT!!
+    bindsym Escape mode "default"
+}
+$alt+Shift+m mode "$mouse"
+

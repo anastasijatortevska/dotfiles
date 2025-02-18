@@ -1,0 +1,50 @@
+mkdir Season 2
+rename songs.zip
+mkdir OST
+mkdir Soundtrack
+rename Crno-bijeli Svijet
+open_with 
+open_with zsh
+copy 
+rename 8.033 Special Relativity
+delete
+mkdir prob
+rename 000-2017-11-20.jpg
+rename 001-2017-12-05.pdf
+rename 002-2017-12-12.pdf
+rename 003-2018-02-06.pdf
+rename 004-2018-04-24.pdf
+rename 005-2018-05-08.pdf
+find ]
+find  
+rename The.Lord.of.the.Rings.The.Fellowship.of.the.Ring.2001.EXTENDED.1080p.BluRay.H264.AAC-RARBG.srt
+find f
+rename The Lord of the Rings - The Fello (2003) [1080p]
+rename The Lord of the Rings - The Fellowship of the Ring (2003) [1080p]
+
+rename The Lord of the Rings - The Fellowship of the Ring (2001) [1080p]
+rename The Lord of the Rings - The Return of the King (2003) [1080p]
+rename The Lord of the Rings - The Two Towers (2002) [1080p]
+rename Futurama
+find 
+find 
+rename Forces on wheels and fuel consumption in cars
+rename Forces on wheels and fuel consumption in cars.pdf
+rename .pdf
+rename The principle of relativity and the De Broglie relation
+rename The principle of relativity and the De Broglie relation.pdf
+cd 
+rename Principles of time evolution in classical
+rename Relativistic solar sails
+rename Thermodynamics in rotating systems — analysis of
+shell 
+rename Thermodynamics in rotating systems — analysis of selected exapmles.pdf
+rename Dissipation effects in mechanics and thermodynamics
+open_with 
+rename 
+bulkrename 
+mkdir z_
+find q
+
+rename Avengers Infinity War (2018) [1080p]
+delete

@@ -1,0 +1,5 @@
+start=49.319333
+pause=yes
+volume-restore-data=pulse:100.000000:100.000000:0
+ab-loop-a=0.279333
+ab-loop-b=101.479333
