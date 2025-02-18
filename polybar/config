@@ -34,6 +34,13 @@ fourth = #ec7377
 fifth = #d2595d
 alert = #ed404c
 
+pastel-purple = #d2595d  
+pastel-blue = #77aadd  
+pastel-green = #99ddaa  
+pastel-yellow = #ffdd88  
+pastel-orange = #ffb677  
+pastel-pink = #ff99cc
+
 [bar/laptop]
 width = 100%:-20
 offset-x = 10
@@ -97,7 +104,7 @@ module-margin-right = 1
 font-0 = Hack:size=11;4
 
 modules-left = i3 xwindow spotify
-modules-center = popup-calendar
+modules-center = date
 modules-right = tray vpn-nordvpn-status xkeyboard backlight-acpi volume battery wlan eth 
 
 tray-position = right
