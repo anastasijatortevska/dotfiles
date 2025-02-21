@@ -33,13 +33,15 @@ tertiary = #d07ef2
 fourth = #ec7377
 fifth = #d2595d
 alert = #ed404c
-
-pastel-purple = #d2595d  
-pastel-blue = #77aadd  
-pastel-green = #99ddaa  
 pastel-yellow = #ffdd88  
 pastel-orange = #ffb677  
+pastel-lime-green = #BFFF80  
+pastel-green = #99ddaa  
+pastel-baby-blue = #A7C7E7  
+pastel-royal-blue = #77aadd  
+pastel-purple = #c28cc7  
 pastel-pink = #ff99cc
+
 
 [bar/laptop]
 width = 100%:-20
@@ -66,10 +68,11 @@ module-margin-left = 1
 module-margin-right = 1
 
 font-0 = Hack:size=11;4
+font-1 = Symbols Nerd Font:style=Regular:pixelsize=14;3
 
 modules-left = i3 xwindow spotify
-modules-center = popup-calendar
-modules-right = tray vpn-nordvpn-status xkeyboard backlight-acpi volume battery wlan eth 
+modules-center = popup-calendar date
+modules-right = tray xkeyboard backlight-acpi volume battery wlan eth 
 
 tray-position = right
 tray-detached = false
@@ -102,18 +105,14 @@ module-margin-left = 1
 module-margin-right = 1
 
 font-0 = Hack:size=11;4
+font-1 = Symbols Nerd Font:style=Regular:pixelsize=14;3
 
 modules-left = i3 xwindow spotify
-modules-center = date
-modules-right = tray vpn-nordvpn-status xkeyboard backlight-acpi volume battery wlan eth 
+modules-center = date popup-calendar
+modules-right = tray xkeyboard backlight-acpi volume battery wlan eth 
 
 tray-position = right
 tray-detached = false
 tray-maxsize = 15
 tray-offset-x = -300
 tray-offset-y = 0
-
-
-
-
-
