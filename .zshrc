@@ -57,7 +57,7 @@ bindkey '^[[Z' undo                                             # Shift+tab undo
 ## Alias section 
 
 alias cp='cp -vi'                                               # Confirm before overwriting something
-alias mv='mv -vi'                                               # 
+alias mv='mv -vHacki'                                               # 
 alias rm='rm -vi'                                               #
 alias ln='ln -vi'                                               #
 alias df='df -h'                                                # Human-readable sizes
