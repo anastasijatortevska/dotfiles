@@ -62,7 +62,7 @@ exec_always --no-startup-id pkill picom; picom --no-use-damage
 
 # >> >> Application shortcuts
 $super+Return       exec --no-startup-id wezterm
-$alt+1              exec --no-startup-id wezterm -e ranger
+$alt+1              exec --no-startup-id thunar
 $alt+2              exec --no-startup-id firefox
 $alt+3              exec --no-startup-id zathura
 $alt+4              exec --no-startup-id code
@@ -136,6 +136,7 @@ $super+0 workspace 10
 $super+minus workspace 11
 $super+equal workspace 12
 
+$super+Shift+Escape move container to workspace 0
 $super+Shift+1 move container to workspace 1
 $super+Shift+2 move container to workspace 2
 $super+Shift+3 move container to workspace 3
@@ -187,7 +188,10 @@ exec --no-startup-id dex --autostart --environment i3
 
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
 # screen before suspend. Use loginctl lock-session to lock your screen.
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+# exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock -i ~/Pictures/cuteMice.png --nofork
+# bindsym $mod+Shift+x exec --no-startup-id i3lock -i ~/Pictures/cuteMice.png
+exec --no-startup-id xss-lock -- i3lock -i ~/Pictures/cuteMice.png
+
 
 # Use pactl to adjust volume in PulseAudio.
 set $refresh_i3status killall -SIGUSR1 i3status
