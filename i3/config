@@ -52,10 +52,14 @@ $alt+Shift+q mode "$mode_system"
 # >> >> Autostart
 exec --no-startup-id exec xfce4-power-manager
 exec --no-startup-id unclutter
+exec --no-startup-id lxsession 
+exec --no-startup-id polkit
 exec --no-startup-id redshift -m randr -t 6000:3950 -l 40.800255:-73.968208
+exec --no-startup-id xrandr --output DP3 --right-of eDP1 --auto
 exec_always --no-startup-id feh --bg-scale ~/Code/dotfiles/bgs/wizard.jpg
 exec --no-startup-id xrdb ~/.Xresources
 #exec --no-startup-id xautolock -locker "i3lock -i ~/Dotfiles/bg.png"
+exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 
 exec_always --no-startup-id ~/.config/polybar/launch.sh
 exec_always --no-startup-id pkill picom; picom --no-use-damage
@@ -201,8 +205,8 @@ bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ to
 bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle 
 
 # Use brightnessctl to adjust screen brightness
-bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +10%
-bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 10%-
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +2%
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 2%-
 
 # >> Media player control
 
