@@ -6,82 +6,31 @@
 Xft.dpi: 90
 
 Xcursor.size: 32
-Xcursor.theme: Vanilla-DMZ
+Xcursor.theme: oreo-meadow-cursors
 
 ! special
 URxvt.backgroundPixmap: /home/martin/code/dotfiles/urxvt/pixmap.png;style=tiled
-*.foreground: #947e7b
-*.background: #f9faf4
-*.cursorColor: #de8043
+*.foreground:  #f7fcfb
+*.background:  #172c38
+*.cursorColor: #b4f27a
 
-! black
-*.color0: #dbd9da
-*.color8: #cdb7aa
-
-! red
-*.color1: #e46c6d
-*.color9: #d65455
-
-! green
-*.color2: #aecdad
-*.color10: #8cb88b
-
-! yellow
-*.color3: #d8af60
-*.color11: #c49b4a
-
-! blue
-*.color4: #819fc1
-*.color12: #6688ad
-
-! magenta
-*.color5: #b899a8
-*.color13: #a38895
-
-! cyan
-*.color6: #68c7c1
-*.color14: #4eb3ac
-
-! white
-*.color7: #526b6e
-*.color15: #3b4d4f
-
-! ! special
-! *.foreground: #eeeeee
-! *.cursorColor: #eeeeee
-
-! ! black
-! *.color0: #262e47
-! *.color8: #262e47
-
-! ! red
-! *.color1: #e46368
-! *.color9: #e46368
-
-! ! green
-! *.color2:  #7afa80
-! *.color10: #7afa80
-! ! #57ab33
-
-! ! yellow
-! *.color3: #ffa578
-! *.color11: #ffa578
-
-! ! blue
-! *.color4: #5c94e0
-! *.color12: #5c94e0
-
-! ! magenta
-! *.color5: #d295f6
-! *.color13: #d295f6
-
-! ! cyan
-! *.color6: #95bef8
-! *.color14: #95bef8
-
-! ! white
-! *.color7: #e4e9ff
-! *.color15: #e4e9ff
+! lagoon & coral — palette pulled from bgs/isle.jpg
+*.color0:  #1e3946
+*.color8:  #8fb0bd
+*.color1:  #ff6b6b
+*.color9:  #ff8f8f
+*.color2:  #7fc35a
+*.color10: #b4f27a
+*.color3:  #f4ecbf
+*.color11: #fbf4d0
+*.color4:  #6fb6ff
+*.color12: #9fd0ff
+*.color5:  #ffb3c1
+*.color13: #ffc0cc
+*.color6:  #4fd6d6
+*.color14: #8af0ee
+*.color7:  #d4e6e4
+*.color15: #ffffff
 
 ! font options
 Xft*antialias:    true
@@ -116,7 +65,7 @@ URxvt.keysym.C-S-0x43: eval:selection_to_clipboard
 URxvt.keysym.C-S-0x56: eval:paste_clipboard
 
 urxvt*depth:32
-urxvt*background:rgba:1400/1900/2900/ff00
+urxvt*background:rgba:1500/1c00/1f00/e600
 
 ! Enable normal copy/paste
 URxvt.iso14755:        false

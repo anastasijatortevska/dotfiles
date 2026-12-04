@@ -1,0 +1,41 @@
+/* meadow — yad calendar popup */
+window, .background, dialog {
+    background-color: #172c38;
+    color: #f7fcfb;
+}
+calendar {
+    background-color: transparent;
+    color: #f7fcfb;
+    border: none;
+    padding: 6px 4px;
+    font-family: "JetBrainsMono Nerd Font";
+    font-weight: 500;
+    font-size: 11pt;
+}
+calendar.header {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: #b4f27a;
+    font-weight: 800;
+}
+calendar.button {
+    background: none;
+    border: none;
+    box-shadow: none;
+    color: #7cf4f4;
+}
+calendar.button:hover { color: #b4f27a; }
+calendar.highlight {            /* weekday names */
+    color: #b4cbd6;
+    font-weight: 800;
+}
+calendar:indeterminate {        /* days from neighbouring months */
+    color: #365565;
+}
+calendar:selected {             /* today: a round lime dot behind the number */
+    background-color: transparent;
+    background-image: radial-gradient(circle 11px at 50% 31%, #b4f27a 90%, transparent 100%);
+    color: #172c38;
+    font-weight: 800;
+}

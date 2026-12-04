@@ -7,9 +7,12 @@ set $super bindsym Mod4
 set $alt   bindsym Mod1
 set $ctrl  bindsym Control
 
-font pango:monospace 10
+font pango:JetBrainsMono Nerd Font Medium 10
 
 floating_modifier Mod1
+
+# lock screen: blurred wallpaper, regenerate with ~/Code/dotfiles/i3/make-lock.sh
+set $lock i3lock -e -f -c 151c1f -i ~/Code/dotfiles/i3/lock.png
 
 
 # >> >> Keyboard
@@ -22,7 +25,7 @@ exec_always --no-startup-id xcape -e 'Control_L=Escape'
 
 $alt+q              kill
 $super+Shift+r      restart
-$super+b            exec --no-startup-id i3lock -i ~/Code/dotfiles/bg.png
+$super+b            exec --no-startup-id $lock
 
 $super+Shift+e      exec --no-startup-id "i3-nagbar -t warning \
     -m 'Do you really want to exit i3? This will end your X \
@@ -32,7 +35,7 @@ $super+Shift+e      exec --no-startup-id "i3-nagbar -t warning \
 # >> >> Session leaving
 set $mode_system (l)lock,(e)logout,(s)suspend,(h)hibernate,(r)reboot,(Shift+s)shutdown
 mode "$mode_system" {
-        bindsym l exec --no-startup-id i3lock -i ~/Code/dotfiles/bg.png, mode "default"
+        bindsym l exec --no-startup-id $lock, mode "default"
         bindsym e exec --no-startup-id i3-msg exit, mode "default"
         bindsym s exec --no-startup-id systemctl suspend, mode "default"
         bindsym h exec --no-startup-id systemctl hibernate, mode "default"
@@ -55,8 +58,8 @@ exec --no-startup-id unclutter
 exec --no-startup-id lxsession 
 exec --no-startup-id polkit
 exec --no-startup-id redshift -m randr -t 6000:3950 -l 40.800255:-73.968208
-exec --no-startup-id xrandr --output DP3 --right-of eDP1 --auto
-exec_always --no-startup-id feh --bg-scale ~/Code/dotfiles/bgs/wizard.jpg
+exec --no-startup-id xrandr --output DP-1 --primary --auto --output eDP-1 --auto --right-of DP-1
+exec_always --no-startup-id feh --no-fehbg --bg-fill ~/Code/dotfiles/bgs/isle.jpg
 exec --no-startup-id xrdb ~/.Xresources
 #exec --no-startup-id xautolock -locker "i3lock -i ~/Dotfiles/bg.png"
 exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
@@ -118,11 +121,14 @@ $super+o resize grow width 10 px or 10 ppt
 
 # >> Gaps and Borders
 
-for_window [class="^.*"] border pixel 0
+default_border pixel 2
+default_floating_border pixel 2
+for_window [class="^.*"] border pixel 2
+hide_edge_borders none
 
-gaps inner 8
-gaps outer 4
-gaps top 44
+gaps inner 10
+gaps outer 2
+gaps top 48
 
 # >> Workspace management
 
@@ -165,22 +171,25 @@ $super+Shift+c move container to workspace next
 
 # >> Colors
 
-# set primary gruvbox colorscheme colors
-set $bg       #282828
-set $red      #cc241d
-set $green    #98971a
-set $yellow   #d79921
-set $blue     #458588
-set $purple   #b16286
-set $aqua     #689d68
-set $gray     #a89984
-set $darkgray #1d2021
+# lagoon & coral — palette pulled from bgs/isle.jpg
+set $ink        #172c38
+set $surface    #1e3946
+set $overlay    #294a58
+set $muted      #8fb0bd
+set $cloud      #f7fcfb
+set $robe       #ff6b6b
+set $cobalt     #6fb6ff
+set $leaf       #b4f27a
+set $straw      #b4f27a
+set $sky        #7cf4f4
 
-# class                 border    backgr.   text      indicator child_border
-client.focused          $darkgray $darkgray $yellow   $purple   $darkgray
-client.focused_inactive $darkgray $darkgray $yellow   $purple   $darkgray
-client.unfocused        $darkgray $darkgray $white    $purple   $darkgray
-client.urgent           $red      $red      $red      $red      $red
+# class                 border      backgr.     text    indicator   child_border
+client.focused          $straw      $straw      $ink    $sky        $straw
+client.focused_inactive $overlay    $overlay    $cloud  $overlay    $overlay
+client.unfocused        $surface    $surface    $muted  $surface    $surface
+client.urgent           $robe       $robe       $ink    $robe       $robe
+client.placeholder      $ink        $ink        $cloud  $ink        $ink
+client.background       $ink
 
 # >> Sticky video in corner
 
@@ -194,7 +203,7 @@ exec --no-startup-id dex --autostart --environment i3
 # screen before suspend. Use loginctl lock-session to lock your screen.
 # exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock -i ~/Pictures/cuteMice.png --nofork
 # bindsym $mod+Shift+x exec --no-startup-id i3lock -i ~/Pictures/cuteMice.png
-exec --no-startup-id xss-lock -- i3lock -i ~/Pictures/cuteMice.png
+exec --no-startup-id xss-lock -- $lock -n
 
 
 # Use pactl to adjust volume in PulseAudio.

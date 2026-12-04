@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Meadow
+Comment=Arc-Dark recoloured to the meadow palette (dotfiles/bgs/wizard.jpg)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Meadow

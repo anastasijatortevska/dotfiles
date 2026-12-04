@@ -1,0 +1,61 @@
+/* meadow — palette pulled from dotfiles/bgs/wizard.jpg */
+* {
+    ink:        #172c38e6;
+    surface:    #1e3946;
+    overlay:    #294a58;
+    muted:      #8fb0bd;
+    subtext:    #b4cbd6;
+    cloud:      #f7fcfb;
+    leaf:       #b4f27a;
+    straw:      #b4f27a;
+    lagoon:     #167a80;
+    sky:        #7cf4f4;
+
+    background-color: transparent;
+    text-color:       @cloud;
+    font:             "JetBrainsMono Nerd Font Medium 11";
+}
+
+window {
+    width:            560px;
+    location:         center;
+    background-color: @ink;
+    border:           2px;
+    border-color:     @straw;
+    border-radius:    12px;
+    padding:          18px;
+}
+
+mainbox {
+    spacing:  14px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @surface;
+    border-radius:    8px;
+    padding:          10px 14px;
+    spacing:          10px;
+    children:         [ prompt, entry ];
+}
+prompt { text-color: @straw; font: "Symbols Nerd Font 13"; vertical-align: 0.5; }
+entry  { placeholder: "search the meadow…"; placeholder-color: @muted; cursor: text; }
+
+listview {
+    lines:     8;
+    columns:   1;
+    spacing:   4px;
+    scrollbar: false;
+    fixed-height: true;
+}
+
+element {
+    padding:       8px 12px;
+    border-radius: 8px;
+    spacing:       12px;
+}
+element normal.normal,
+element alternate.normal { text-color: @subtext; }
+element selected.normal  { background-color: @straw; text-color: #172c38; border-radius: 8px; }
+element-icon { size: 22px; }
+element-text { text-color: inherit; vertical-align: 0.5; }

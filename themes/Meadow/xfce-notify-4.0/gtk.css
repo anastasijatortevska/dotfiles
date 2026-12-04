@@ -1,0 +1,41 @@
+/* meadow — xfce4-notifyd theme, palette from dotfiles/bgs/wizard.jpg */
+#XfceNotifyWindow {
+    background-color: rgba(25, 40, 47, 0.92);
+    border-radius: 12px;
+    border: 2px solid #294a58;
+    border-left: 4px solid #b4f27a;
+    padding: 14px 16px;
+}
+#XfceNotifyWindow:hover { border-color: #7cf4f4; border-left-color: #b4f27a; }
+
+#XfceNotifyWindow label,
+#XfceNotifyWindow image { color: #f7fcfb; }
+
+#XfceNotifyWindow label#summary {
+    font-family: "JetBrainsMono Nerd Font";
+    font-weight: 800;
+    color: #b4f27a;
+}
+#XfceNotifyWindow label#body {
+    font-family: "JetBrainsMono Nerd Font";
+    color: #b4cbd6;
+}
+
+#XfceNotifyWindow button {
+    border: none;
+    background-image: none;
+    background-color: #1e3946;
+    color: #f7fcfb;
+    border-radius: 8px;
+}
+#XfceNotifyWindow button:hover {
+    background-color: #294a58;
+    color: #7cf4f4;
+}
+
+#XfceNotifyWindow progressbar progress { background-color: #7cf4f4; border: none; }
+#XfceNotifyWindow progressbar trough   { background-color: #1e3946; border: none; }
+
+/* critical notifications: robe red */
+#XfceNotifyWindow.critical { border-left-color: #ff6b6b; }
+#XfceNotifyWindow.critical label#summary { color: #ff6b6b; }

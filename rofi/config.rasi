@@ -1,0 +1,12 @@
+
+@theme "meadow"
+
+configuration {
+  icon-theme: "Papirus-Dark";
+  show-icons: true;
+  drun-display-format: "{name}";
+  display-drun: "󰳆";
+  display-run: "󰳆";
+  display-filebrowser: "󰉋";
+}
+

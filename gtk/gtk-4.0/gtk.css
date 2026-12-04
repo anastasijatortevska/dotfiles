@@ -1,0 +1,49 @@
+/* meadow — libadwaita colour overrides (palette from dotfiles/bgs/wizard.jpg) */
+@define-color accent_color        #54d4d0;
+@define-color accent_bg_color     #33b4b0;
+@define-color accent_fg_color     #ffffff;
+@define-color window_bg_color     #27231d;
+@define-color window_fg_color     #eae8d1;
+@define-color view_bg_color       #1b1915;
+@define-color view_fg_color       #eae8d1;
+@define-color headerbar_bg_color  #24201a;
+@define-color headerbar_fg_color  #eae8d1;
+@define-color headerbar_backdrop_color #27231d;
+@define-color sidebar_bg_color    #231f18;
+@define-color sidebar_fg_color    #eae8d1;
+@define-color card_bg_color       rgba(223, 232, 243, 0.05);
+@define-color popover_bg_color    #2e2a22;
+@define-color popover_fg_color    #eae8d1;
+@define-color dialog_bg_color     #2e2a22;
+@define-color dialog_fg_color     #eae8d1;
+@define-color destructive_bg_color #ff6b6b;
+@define-color destructive_color   #ff8f8f;
+@define-color success_bg_color    #33b4b0;
+@define-color success_color       #54d4d0;
+@define-color warning_bg_color    #bfb348;
+@define-color warning_color       #d1c97f;
+@define-color error_bg_color      #ff6b6b;
+@define-color error_color         #ff8f8f;
+
+/* libadwaita >= 1.8 reads CSS variables instead */
+:root {
+  --accent-color: #54d4d0;
+  --accent-bg-color: #33b4b0;
+  --accent-fg-color: #ffffff;
+  --window-bg-color: #27231d;
+  --window-fg-color: #eae8d1;
+  --view-bg-color: #1b1915;
+  --view-fg-color: #eae8d1;
+  --headerbar-bg-color: #24201a;
+  --headerbar-fg-color: #eae8d1;
+  --sidebar-bg-color: #231f18;
+  --sidebar-fg-color: #eae8d1;
+  --popover-bg-color: #2e2a22;
+  --popover-fg-color: #eae8d1;
+  --dialog-bg-color: #2e2a22;
+  --dialog-fg-color: #eae8d1;
+  --destructive-bg-color: #ff6b6b;
+  --success-bg-color: #33b4b0;
+  --warning-bg-color: #bfb348;
+  --error-bg-color: #ff6b6b;
+}

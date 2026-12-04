@@ -1,0 +1,27 @@
+/* meadow overrides: readable selections, softer rows */
+
+/* white text on a lagoon-teal selection */
+.view:selected,
+.view:selected:focus,
+treeview.view:selected,
+iconview:selected,
+row:selected,
+placessidebar row:selected,
+placessidebar row:selected label {
+    background-color: #167a80;
+    color: #ffffff;
+    -gtk-icon-effect: none;
+}
+
+/* rounded, airier sidebar rows */
+placessidebar row {
+    border-radius: 8px;
+    margin: 1px 6px;
+    padding: 2px 4px;
+    min-height: 28px;
+}
+
+/* a touch more breathing room in list view */
+treeview.view {
+    -GtkTreeView-vertical-separator: 6;
+}
