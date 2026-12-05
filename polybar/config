@@ -19,6 +19,7 @@ include-file = modules/xbacklight.ini
 include-file = modules/xkeyboard.ini
 include-file = modules/xwindow.ini
 include-file = modules/popup-calendar.ini
+include-file = modules/system.ini
 
 [settings]
 screenchange-reload = true
@@ -119,7 +120,7 @@ width = 50%:-137
 offset-x = 50%:127
 padding-left = 2
 padding-right = 2
-modules-right = tray xkeyboard backlight-acpi volume battery wlan eth
+modules-right = tray cpu memory temperature xkeyboard backlight-acpi volume battery wlan eth
 
 [bar/monitor-left]
 inherit = bar/base
@@ -146,4 +147,4 @@ width = 50%:-137
 offset-x = 50%:127
 padding-left = 2
 padding-right = 2
-modules-right = tray xkeyboard backlight-acpi volume battery wlan eth
+modules-right = tray cpu memory temperature xkeyboard backlight-acpi volume battery wlan eth
